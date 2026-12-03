@@ -23,7 +23,7 @@ function BottomNavLink({
   label: string;
   current?: "page";
 }) {
-  const className = "flex min-h-12 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-slate-500 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-blue-600 aria-[current=page]:text-blue-600 max-[360px]:text-[11px]";
+  const className = "flex min-h-12 flex-col items-center justify-center gap-1 rounded-full text-xs font-medium text-slate-500 hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-blue-600 aria-[current=page]:text-accent-foreground max-[360px]:text-[11px]";
   const content = (
     <>
       <HugeiconsIcon icon={icon} className="size-6" aria-hidden="true" />

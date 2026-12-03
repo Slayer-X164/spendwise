@@ -6,7 +6,7 @@ import { goalCategoryOptions, maxGoalAmount, money, type Contribution, type Goal
 
 export type GoalDialogMode = "create" | "edit" | "contribute";
 
-const fieldClass = "min-h-10 w-full min-w-0 rounded-xl border border-neutral-300 bg-white px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-blue-600 sm:text-sm";
+const fieldClass = "min-h-10 w-full min-w-0 rounded-xl border border-neutral-300 bg-control px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-blue-600 sm:text-sm";
 const labelClass = "grid min-w-0 gap-1 text-sm font-medium";
 
 export default function GoalDialog({
@@ -52,7 +52,7 @@ export default function GoalDialog({
     <Dialog open onClose={onClose} className="relative z-50">
       <DialogBackdrop className="fixed inset-0 bg-neutral-900/50" />
       <div className="fixed inset-0 grid place-items-center overflow-y-auto p-4">
-        <DialogPanel className="w-full max-w-sm rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-neutral-900 shadow-xl sm:p-6">
+        <DialogPanel className="w-full max-w-sm rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-foreground shadow-xl sm:p-6">
           <DialogTitle className="text-xl font-semibold tracking-tight">{title}</DialogTitle>
           {contributing && goal && <p className="mt-1 text-sm text-slate-600">{goal.name} · {money(goal.remaining)} remaining</p>}
           <form onSubmit={save} className="mt-4 grid gap-3">
@@ -100,7 +100,7 @@ export default function GoalDialog({
                 </label>
               </>
             )}
-            {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+            {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
             <div className="mt-1 flex justify-end gap-2 text-sm font-semibold">
               <button type="button" onClick={onClose} className="min-h-10 cursor-pointer rounded-full bg-neutral-200 px-4 hover:bg-neutral-300">Cancel</button>
               <button type="submit" className="min-h-10 cursor-pointer rounded-full bg-[#1257ff] px-4 text-white hover:bg-blue-700">

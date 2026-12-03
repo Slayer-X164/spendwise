@@ -6,7 +6,7 @@ export default function SelectPill<Value extends string | number>(
   return (
     <SelectListbox
       {...props}
-      buttonClassName="rounded-xl border border-neutral-200 bg-white/80 py-1.5 pr-2.5 pl-3 font-medium hover:bg-neutral-100"
+      buttonClassName="rounded-xl border border-neutral-200 bg-control/80 py-1.5 pr-2.5 pl-3 font-medium hover:bg-neutral-100"
     />
   );
 }

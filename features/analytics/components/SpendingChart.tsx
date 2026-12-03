@@ -41,7 +41,7 @@ export default function SpendingChart({
   const point = active === null ? null : points[active];
 
   return (
-    <AnalyticsPanel title={title} icon={ChartColumnIcon} action={<span className="rounded-full bg-neutral-50 px-3 py-1.5 text-xs font-medium text-blue-700 xl:bg-slate-100 xl:text-neutral-800">{periodLabel}</span>}>
+    <AnalyticsPanel title={title} icon={ChartColumnIcon} action={<span className="rounded-full bg-neutral-50 px-3 py-1.5 text-xs font-medium text-link xl:bg-slate-100 xl:text-foreground">{periodLabel}</span>}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-600">
         {series.map(({ label, swatch }) => (
           <span key={label} className="flex items-center gap-1.5"><i className={`size-2 rounded-full ${swatch}`} aria-hidden="true" />{label}</span>
@@ -80,7 +80,7 @@ export default function SpendingChart({
           {active !== null && point && (
             <BarChartTooltip label={point.label} position={(active + 0.5) / points.length * 100} height={point.height}>
               <strong className="tabular-nums">{point.amount}</strong>
-              <span className={point.overLimit ? "text-red-300" : "text-neutral-300"}>{point.budgetDetail}</span>
+              <span className={point.overLimit ? "text-red-300" : "text-on-dark-muted"}>{point.budgetDetail}</span>
             </BarChartTooltip>
           )}
         </div>

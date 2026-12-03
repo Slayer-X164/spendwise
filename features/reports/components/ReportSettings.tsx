@@ -38,7 +38,7 @@ export default function ReportSettings({
       </RadioGroup>
 
       <div className="relative">
-        <HugeiconsIcon icon={Calendar03Icon} className="pointer-events-none absolute bottom-3 left-3 z-10 size-4 text-blue-600" aria-hidden="true" />
+        <HugeiconsIcon icon={Calendar03Icon} className="pointer-events-none absolute bottom-3 left-3 z-10 size-4 text-accent-foreground" aria-hidden="true" />
         <SelectListbox
           label="Period"
           labelClassName="mb-2 block text-xs font-semibold text-slate-600"
@@ -57,7 +57,7 @@ export default function ReportSettings({
               <Checkbox
                 checked={options.include[key]}
                 onChange={(checked) => onChange({ ...options, include: { ...options.include, [key]: checked } })}
-                className="group grid size-4.5 shrink-0 cursor-pointer place-items-center rounded border border-slate-300 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 data-checked:border-blue-600 data-checked:bg-blue-600"
+                className="group grid size-4.5 shrink-0 cursor-pointer place-items-center rounded border border-slate-300 bg-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 data-checked:border-blue-600 data-checked:bg-blue-600"
               >
                 <HugeiconsIcon icon={Tick02Icon} className="invisible size-3.5 text-white group-data-checked:visible" aria-hidden="true" />
               </Checkbox>

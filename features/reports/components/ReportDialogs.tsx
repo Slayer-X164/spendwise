@@ -4,7 +4,7 @@ import SelectListbox from "@/features/ui/components/SelectListbox";
 import { formats, reportTypes, type ReportFormat, type ReportType } from "../data";
 import type { ReportSchedule } from "../useReportHistory";
 
-const controlClass = "min-h-10 w-full rounded-xl border border-neutral-300 bg-white px-3 text-sm";
+const controlClass = "min-h-10 w-full rounded-xl border border-neutral-300 bg-control px-3 text-sm";
 const labelClass = "mb-1 block text-sm font-medium";
 const primary = "min-h-10 cursor-pointer rounded-full bg-[#1257ff] px-4 text-sm font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
 const secondary = "min-h-10 cursor-pointer rounded-full bg-neutral-200 px-4 text-sm font-semibold hover:bg-neutral-300 focus-visible:outline-2 focus-visible:outline-blue-600";
@@ -15,7 +15,7 @@ function ReportsDialog({ title, onClose, children }: { title: string; onClose: (
       <DialogBackdrop className="fixed inset-0 bg-neutral-900/50" />
       <div className="fixed inset-0 overflow-y-auto p-4">
         <div className="flex min-h-full items-center justify-center">
-          <DialogPanel className="w-full max-w-sm rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-neutral-900 shadow-xl sm:p-6">
+          <DialogPanel className="w-full max-w-sm rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-foreground shadow-xl sm:p-6">
             <DialogTitle className="text-xl font-bold tracking-tight">{title}</DialogTitle>
             {children}
           </DialogPanel>
@@ -84,7 +84,7 @@ export function ShareReportDialog({ title, summary, onClose }: { title: string; 
 
   return (
     <ReportsDialog title="Share report summary" onClose={onClose}>
-      <textarea ref={field} aria-label="Report summary" className="mt-4 min-h-36 w-full resize-y rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm" value={summary} readOnly />
+      <textarea ref={field} aria-label="Report summary" className="mt-4 min-h-36 w-full resize-y rounded-xl border border-neutral-300 bg-control px-3 py-2 text-sm" value={summary} readOnly />
       <p className="mt-1 text-xs text-slate-600" role="status">{status}</p>
       <div className="mt-4 flex flex-wrap justify-end gap-2">
         <button type="button" className={secondary} onClick={onClose}>Done</button>

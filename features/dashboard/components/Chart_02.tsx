@@ -14,7 +14,7 @@ export default function TodayChart() {
   return (
     <section
       id="today"
-      className={`${cardClass} flex flex-col bg-neutral-800 text-white xl:min-h-80 xl:bg-neutral-50 xl:text-neutral-900`}
+      className={`${cardClass} flex flex-col bg-neutral-800 text-white xl:min-h-80 xl:bg-neutral-50 xl:text-foreground`}
     >
       <div className={cardTopClass}>
         <CardHeading icon={Target01Icon}>Today</CardHeading>
@@ -27,7 +27,7 @@ export default function TodayChart() {
       </div>
 
       <div className="mt-4 flex flex-1 flex-col justify-between gap-4 rounded-2xl bg-neutral-800 text-white xl:gap-2 xl:px-4 xl:pt-4 xl:pb-3">
-        <div className="flex justify-between gap-1.5 text-neutral-300">
+        <div className="flex justify-between gap-1.5 text-on-dark-muted">
           <span>Safe to spend today</span>
           <strong>{formatMoney(safeToSpend)}</strong>
         </div>
@@ -48,11 +48,11 @@ export default function TodayChart() {
             <i className={`${gaugeCapClass} right-0 bg-[#2b2d33]`} />
             <i className="absolute inset-0 rotate-(--gauge-angle)">
               <span
-                className={`${gaugeCapClass} left-0 bg-[#1257ff] after:absolute after:inset-1/4 after:rounded-full after:bg-neutral-50`}
+                className={`${gaugeCapClass} left-0 bg-[#1257ff] after:absolute after:inset-1/4 after:rounded-full after:bg-white`}
               />
             </i>
           </div>
-          <div className="absolute inset-x-0 bottom-0 grid justify-items-center text-neutral-300">
+          <div className="absolute inset-x-0 bottom-0 grid justify-items-center text-on-dark-muted">
             <span>Spent</span>
             <strong className="text-3xl leading-none font-bold tracking-tight text-white">
               {formatMoney(spent)}
@@ -63,7 +63,7 @@ export default function TodayChart() {
 
       <dl
         className="mt-4 flex justify-between gap-2 rounded-xl bg-neutral-700/60 px-3 py-2.5
-          [&_dt]:text-xs [&_dt]:whitespace-nowrap [&_dt]:text-neutral-300 [&_dd]:text-sm [&_dd]:font-semibold [&_dd]:tracking-tight [&_dd]:whitespace-nowrap
+          [&_dt]:text-xs [&_dt]:whitespace-nowrap [&_dt]:text-on-dark-muted [&_dd]:text-sm [&_dd]:font-semibold [&_dd]:tracking-tight [&_dd]:whitespace-nowrap
           sm:[&_dt]:text-sm sm:[&_dd]:text-lg xl:mt-3 xl:gap-1.5 xl:bg-transparent xl:p-0 xl:[&_dt]:text-slate-500"
       >
         <div>

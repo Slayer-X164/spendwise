@@ -35,7 +35,7 @@ export default function SidebarLinks() {
         <li className="w-full" key={`${e.name}-${e.id}`}>
           <Link
             href={e.link}
-            className={`${pathname == e.link && "bg-radial from-neutral-900 to-neutral-600 text-neutral-50"}  flex cursor-pointer hover:bg-neutral-100 border border-transparent hover:border-neutral-300 rounded-lg w-full px-3 py-2.5 items-center gap-2 `}
+            className={`${pathname == e.link && "bg-radial from-neutral-900 to-neutral-600 text-white"}  flex cursor-pointer hover:bg-neutral-100 border border-transparent hover:border-neutral-300 rounded-lg w-full px-3 py-2.5 items-center gap-2 `}
           >
             <HugeiconsIcon icon={e.icon} />{" "}
             <h3 className="capitalize">{e.name}</h3>

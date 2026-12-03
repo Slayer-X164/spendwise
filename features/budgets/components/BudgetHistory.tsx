@@ -58,7 +58,7 @@ export default function BudgetHistory({ months, selectedLimit }: { months: Histo
         {selected && active !== null && (
           <BarChartTooltip label={selected.label} position={(active + 0.5) / months.length * 100} height={selected.spend / scale * 100}>
             <strong>{formatMoney(selected.spend)} spent</strong>
-            <span className={selected.spend > selected.limit ? "text-red-300" : "text-neutral-300"}>
+            <span className={selected.spend > selected.limit ? "text-red-300" : "text-on-dark-muted"}>
               {formatMoney(selected.limit, Number.isInteger(selected.limit))} limit
             </span>
           </BarChartTooltip>
@@ -66,7 +66,7 @@ export default function BudgetHistory({ months, selectedLimit }: { months: Histo
       </div>
       <div className="mt-2 flex gap-2 text-xs font-medium text-slate-600" aria-hidden="true">
         {months.map(({ label }, index) => (
-          <span key={label} className={`flex-1 text-center ${index === months.length - 1 ? "font-semibold text-neutral-900" : ""}`}>{label.split(" ")[0]}</span>
+          <span key={label} className={`flex-1 text-center ${index === months.length - 1 ? "font-semibold text-foreground" : ""}`}>{label.split(" ")[0]}</span>
         ))}
       </div>
     </section>

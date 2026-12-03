@@ -5,7 +5,7 @@ export const cardTopClass = "flex items-center justify-between gap-2.5";
 export const legendDotClass = "inline-block size-2 shrink-0 rounded-full";
 
 const iconTones = {
-  plain: "text-[#1257ff]",
+  plain: "text-[light-dark(#1257ff,#8cafff)]",
   light: "bg-[#e6edff] text-[#1257ff]",
   blue: "border border-green-600 text-green-600 bg-green-100",
   dark: "border border-red-600 text-red-600 bg-red-100",

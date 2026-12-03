@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: light-dark(#fafafa, #14171c);
+  --color-foreground: light-dark(#171717, #f5f6f8);
+  --color-control: light-dark(#fff, #272d36);
+  --color-frame: light-dark(#ffffffd9, #343b46);
+  --color-on-dark-muted: #d4d4d4;
+  --color-on-dark-soft: #e5e5e5;
+  --color-link: light-dark(var(--color-blue-700), #99b8ff);
+  --color-accent-foreground: light-dark(var(--color-blue-600), #8cafff);
+  --color-danger: light-dark(var(--color-red-700), #fca5a5);
+}
+
+/* Shared surfaces and status colors used by cards, forms, and navigation. */
+:root {
+  color-scheme: light dark;
+  --color-neutral-50: light-dark(oklch(98.5% 0 none), #1e232b);
+  --color-neutral-100: light-dark(oklch(97% 0 none), #262c35);
+  --color-neutral-200: light-dark(oklch(92.2% 0 none), #303741);
+  --color-neutral-300: light-dark(oklch(87% 0 none), #414a58);
+  --color-neutral-500: light-dark(oklch(55.6% 0 none), #a3a8b2);
+  --color-slate-50: light-dark(oklch(98.4% 0.003 247.858), #242a34);
+  --color-slate-100: light-dark(oklch(96.8% 0.007 247.896), #272e38);
+  --color-slate-200: light-dark(oklch(92.9% 0.013 255.508), #373f4c);
+  --color-slate-300: light-dark(oklch(86.9% 0.022 252.894), #505b6a);
+  --color-slate-500: light-dark(oklch(55.4% 0.046 257.417), #a5afbf);
+  --color-slate-600: light-dark(oklch(44.6% 0.043 257.281), #b5becc);
+  --color-slate-700: light-dark(oklch(37.2% 0.044 257.287), #c4cddb);
+  --color-blue-50: light-dark(oklch(97% 0.014 254.604), #24344d);
+  --color-blue-100: light-dark(oklch(93.2% 0.032 255.585), #2b4063);
+  --color-blue-800: light-dark(oklch(42.4% 0.199 265.638), #b2caff);
+  --color-green-100: light-dark(oklch(96.2% 0.044 156.743), #203d30);
+  --color-green-800: light-dark(oklch(44.8% 0.119 151.328), #a7e6bd);
+  --color-amber-100: light-dark(oklch(96.2% 0.059 95.617), #473522);
+  --color-amber-800: light-dark(oklch(47.3% 0.137 46.201), #f3ca89);
+  --color-red-100: light-dark(oklch(93.6% 0.032 17.717), #4a2a31);
+  --color-red-800: light-dark(oklch(44.4% 0.177 26.899), #ffc0c3);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media print {
+  :root:root {
+    color-scheme: light;
+  }
+}

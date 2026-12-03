@@ -6,7 +6,7 @@ import { maxBudgetLimit, roundMoney, type BudgetCategory, type CategoryLimit } f
 
 export type BudgetEditorMode = { type: "add" } | { type: "edit"; name?: string };
 
-const fieldClass = "min-h-11 w-full rounded-xl border border-neutral-300 bg-white px-3 text-base focus-visible:outline-2 focus-visible:outline-blue-600 sm:text-sm";
+const fieldClass = "min-h-11 w-full rounded-xl border border-neutral-300 bg-control px-3 text-base focus-visible:outline-2 focus-visible:outline-blue-600 sm:text-sm";
 
 export default function BudgetEditor({
   mode,
@@ -47,7 +47,7 @@ export default function BudgetEditor({
     <Dialog open onClose={onClose} className="relative z-50">
       <DialogBackdrop className="fixed inset-0 bg-neutral-900/50" />
       <div className="fixed inset-0 grid place-items-center overflow-y-auto p-4">
-        <DialogPanel className="w-full max-w-sm rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-neutral-900 shadow-xl sm:p-6">
+        <DialogPanel className="w-full max-w-sm rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-foreground shadow-xl sm:p-6">
           <DialogTitle className="text-xl font-semibold tracking-tight">{adding ? "New category budget" : "Edit category budget"}</DialogTitle>
           <p className="mt-1 text-sm text-slate-600">{monthLabel}</p>
           <form onSubmit={save} className="mt-4 grid gap-4">
@@ -86,7 +86,7 @@ export default function BudgetEditor({
                 step={0.01}
               />
             </label>
-            {error && <p className="text-sm font-medium text-red-700" role="alert">{error}</p>}
+            {error && <p className="text-sm font-medium text-danger" role="alert">{error}</p>}
             <div className="flex justify-end gap-2 text-sm font-semibold">
               <button type="button" onClick={onClose} className="min-h-10 cursor-pointer rounded-full bg-neutral-200 px-4 hover:bg-neutral-300">Cancel</button>
               <button type="submit" className="min-h-10 cursor-pointer rounded-full bg-[#1257ff] px-4 text-white hover:bg-blue-700">

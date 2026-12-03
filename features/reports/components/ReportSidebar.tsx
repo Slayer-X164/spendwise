@@ -19,7 +19,7 @@ export function RecentExports({ exports, onDownload, busy }: {
       <div className="flex flex-wrap items-center justify-between gap-1">
         <CardHeading icon={File01Icon}>Recent exports</CardHeading>
         {exports.length > 4 && (
-          <button type="button" aria-expanded={expanded} aria-controls="recent-report-exports" onClick={() => setExpanded(!expanded)} className="cursor-pointer text-xs font-semibold text-blue-700 hover:underline focus-visible:outline-2">
+          <button type="button" aria-expanded={expanded} aria-controls="recent-report-exports" onClick={() => setExpanded(!expanded)} className="cursor-pointer text-xs font-semibold text-link hover:underline focus-visible:outline-2">
             {expanded ? "Show less" : "View all"}
           </button>
         )}
@@ -37,7 +37,7 @@ export function RecentExports({ exports, onDownload, busy }: {
                 aria-label={`Download ${entry.filename}`}
                 disabled={busy}
                 onClick={() => onDownload(entry)}
-                className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600 disabled:opacity-60"
+                className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-link focus-visible:outline-2 focus-visible:outline-blue-600 disabled:opacity-60"
               >
                 <HugeiconsIcon icon={Download04Icon} className="size-4" aria-hidden="true" />
               </button>
@@ -69,7 +69,7 @@ export function ScheduledReport({
       </h2>
       {schedule ? (
         <>
-          <p className="text-sm text-neutral-300">{label} · {schedule.format}<br />{next ? `Next reminder ${next}` : "Reminder paused"}</p>
+          <p className="text-sm text-on-dark-muted">{label} · {schedule.format}<br />{next ? `Next reminder ${next}` : "Reminder paused"}</p>
           <div className="flex items-center justify-between gap-2 rounded-xl bg-neutral-700/60 p-2.5">
             <span className="text-sm">Monthly reminder</span>
             <Switch
@@ -88,7 +88,7 @@ export function ScheduledReport({
         </>
       ) : (
         <>
-          <p className="text-sm text-neutral-300">Set a monthly reminder to generate a report.</p>
+          <p className="text-sm text-on-dark-muted">Set a monthly reminder to generate a report.</p>
           <button type="button" onClick={onEdit} className="min-h-9 w-fit cursor-pointer rounded-full bg-neutral-700 px-3 text-sm font-semibold hover:bg-neutral-600 focus-visible:outline-2 focus-visible:outline-blue-300">Set reminder</button>
         </>
       )}

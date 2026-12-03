@@ -114,7 +114,7 @@ export function AnalyticsInsights({ data }: { data: AnalyticsData }) {
         <CardIcon icon={SparklesIcon} className="bg-[#1257ff] text-white" />
         Insights
       </h2>
-      <span className="bg-blue-600 rounded-full text-neutral-50 px-4 py-1">Pro</span>
+      <span className="bg-blue-600 rounded-full text-white px-4 py-1">Pro</span>
       </div>
       <ul className="divide-y divide-neutral-700">
         {insights.map(({ title, text, icon }) => (
@@ -122,7 +122,7 @@ export function AnalyticsInsights({ data }: { data: AnalyticsData }) {
             <CardIcon icon={icon} className="bg-neutral-700/50 text-blue-300" size="size-8" />
             <div>
               <h3 className="text-sm font-semibold">{title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-neutral-300 sm:text-sm">{text}</p>
+              <p className="mt-1 text-xs leading-relaxed text-on-dark-muted sm:text-sm">{text}</p>
             </div>
           </li>
         ))}

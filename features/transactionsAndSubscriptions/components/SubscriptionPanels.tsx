@@ -115,7 +115,7 @@ export function UnusedSubscription({ subscription, onEdit, onKeep }: {
         <HugeiconsIcon icon={Alert02Icon} className="size-5 shrink-0 text-amber-400" aria-hidden="true" />
         Possibly unused
       </h2>
-      <p className="text-sm leading-relaxed text-neutral-300">
+      <p className="text-sm leading-relaxed text-on-dark-muted">
         Last recorded use of <strong>{subscription.name}</strong> was {subscription.daysUnused} days ago. Canceling this plan could save <strong>{subscriptionMoney(subscription.yearly)}</strong> a year.
       </p>
       <div className="grid grid-cols-2 gap-2 text-sm font-semibold">

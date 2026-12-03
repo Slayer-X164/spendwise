@@ -138,7 +138,7 @@ export default function GoalsView() {
             <section aria-labelledby="goal-list-title" className="grid min-w-0 gap-3">
               <div className="flex items-center justify-between gap-2 px-1">
                 <h2 id="goal-list-title" className="text-lg font-semibold tracking-tight sm:text-xl">{filter === "All" ? "All goals" : `${filter} goals`}</h2>
-                <span className="text-sm font-semibold text-blue-700">{filter === "Completed" ? `${visible.length} completed` : `${active.length} active`}</span>
+                <span className="text-sm font-semibold text-link">{filter === "Completed" ? `${visible.length} completed` : `${active.length} active`}</span>
               </div>
               {otherGoals.length ? (
                 <ul className="grid min-w-0 gap-3 sm:gap-4 md:grid-cols-2">

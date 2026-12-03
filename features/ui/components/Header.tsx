@@ -2,9 +2,15 @@
 
 import {
   ArrowDown01Icon,
+  ArrowReloadHorizontalIcon,
+  ChartColumnIcon,
   DashboardSquare02Icon,
+  File01Icon,
   Notification01Icon,
+  PieChartIcon,
+  ReceiptTextIcon,
   Settings02Icon,
+  Target01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
@@ -12,23 +18,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const featureLinks = [
-  { label: "Budgets", href: "/budgets" },
-  { label: "Goals", href: "/goals" },
-  { label: "Subscriptions", href: "/subscriptions" },
-  { label: "Reports", href: "/reports" },
+  { label: "Budgets", href: "/budgets", icon: PieChartIcon },
+  { label: "Goals", href: "/goals", icon: Target01Icon },
+  { label: "Subscriptions", href: "/subscriptions", icon: ArrowReloadHorizontalIcon },
+  { label: "Reports", href: "/reports", icon: File01Icon },
 ];
 
 const links = [
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "Transactions", href: "/transactions" },
-  { label: "Analytics", href: "/analytics" },
+  { label: "Dashboard", href: "/dashboard", icon: DashboardSquare02Icon },
+  { label: "Transactions", href: "/transactions", icon: ReceiptTextIcon },
+  { label: "Analytics", href: "/analytics", icon: ChartColumnIcon },
   ...featureLinks,
 ];
 
 const iconClass = "size-4 shrink-0";
 const accountName = "Siddhesh Ghag";
-const utilityClass = "relative grid size-10 cursor-pointer place-items-center rounded-full bg-neutral-50 hover:bg-neutral-200 aria-[current=page]:text-blue-600";
-const menuClass = "m-0 min-w-48 rounded-2xl border border-[#e9ebf0] bg-neutral-50 px-4 py-3.5 text-sm text-[#121315] shadow-[0_0.625rem_2rem_#26324d22] [inset:auto] [right:anchor(right)] [top:calc(anchor(bottom)_+_0.5rem)] [position-try-fallbacks:flip-inline]";
+const utilityClass = "relative grid size-10 cursor-pointer place-items-center rounded-full bg-neutral-50 hover:bg-neutral-200 aria-[current=page]:text-accent-foreground";
+const menuClass = "m-0 min-w-48 rounded-2xl border border-[light-dark(#e9ebf0,#414a58)] bg-neutral-50 px-4 py-3.5 text-sm text-foreground shadow-[0_0.625rem_2rem_#26324d22] [inset:auto] [right:anchor(right)] [top:calc(anchor(bottom)_+_0.5rem)] [position-try-fallbacks:flip-inline]";
 const navigationItemClass = "flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap";
 
 function Navigation({ active }: { active: string }) {
@@ -38,14 +44,14 @@ function Navigation({ active }: { active: string }) {
       aria-label="Main navigation"
     >
       <ul className="flex w-max gap-2 p-1.5">
-        {links.map(({ label, href }) => (
+        {links.map(({ label, href, icon }) => (
           <li key={label}>
             <Link
               href={href}
               aria-current={href === active ? "page" : undefined}
               className={`${navigationItemClass} text-slate-600 hover:bg-neutral-200 focus-visible:-outline-offset-2 aria-[current=page]:bg-neutral-800 aria-[current=page]:text-white`}
             >
-              <HugeiconsIcon icon={DashboardSquare02Icon} aria-hidden="true" className={iconClass} />
+              <HugeiconsIcon icon={icon} aria-hidden="true" className={iconClass} />
               {label}
             </Link>
           </li>
@@ -84,7 +90,7 @@ export default function Header() {
         </button>
         <div className={menuClass} id="product-notifications" popover="auto">
           <strong>Notifications</strong>
-          <p className="mt-1.5 text-[#667085]">You’ve used 81% of your November budget.</p>
+          <p className="mt-1.5 text-slate-600">You’ve used 81% of your November budget.</p>
         </div>
 
         <Link
@@ -113,18 +119,22 @@ export default function Header() {
         </button>
         <div className={menuClass} id="product-account" popover="auto">
           <strong>{accountName}</strong>
-          {featureLinks.map(({ label, href }) => (
+          {featureLinks.map(({ label, href, icon }) => (
             <Link
               key={label}
               href={href}
               aria-current={pathname === href ? "page" : undefined}
               onClick={() => document.getElementById("product-account")?.hidePopover()}
-              className="mt-1.5 block text-[#667085] hover:underline aria-[current=page]:font-semibold xl:hidden"
+              className="mt-1.5 flex items-center gap-2 text-slate-600 hover:underline aria-[current=page]:font-semibold xl:hidden"
             >
+              <HugeiconsIcon icon={icon} aria-hidden="true" className={iconClass} />
               {label}
             </Link>
           ))}
-          <Link href="/settings" className="mt-1.5 block text-[#667085] hover:underline">Account settings</Link>
+          <Link href="/settings" className="mt-1.5 flex items-center gap-2 text-slate-600 hover:underline">
+            <HugeiconsIcon icon={Settings02Icon} aria-hidden="true" className={iconClass} />
+            Account settings
+          </Link>
         </div>
       </div>
     </header>

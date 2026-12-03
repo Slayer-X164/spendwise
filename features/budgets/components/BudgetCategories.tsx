@@ -5,9 +5,9 @@ import { formatMoney } from "@/features/dashboard/data";
 import type { BudgetCategory } from "../data";
 
 const statusStyles = {
-  over: { bar: "bg-red-600", percentage: "text-red-700", pill: "bg-red-100 text-red-800" },
-  near: { bar: "bg-neutral-800", percentage: "text-neutral-900", pill: "bg-amber-100 text-amber-800" },
-  under: { bar: "bg-[#1257ff]", percentage: "text-blue-700", pill: "bg-green-100 text-green-800" },
+  over: { bar: "bg-red-600", percentage: "text-danger", pill: "bg-red-100 text-red-800" },
+  near: { bar: "bg-neutral-800", percentage: "text-foreground", pill: "bg-amber-100 text-amber-800" },
+  under: { bar: "bg-[#1257ff]", percentage: "text-link", pill: "bg-green-100 text-green-800" },
 };
 
 function CategoryCard({
@@ -51,7 +51,7 @@ function CategoryCard({
           <strong className={`text-sm tabular-nums ${styles.percentage}`}>{percent}</strong>
           <span className={pillClass}>{balance}</span>
         </div>
-        <HugeiconsIcon icon={Edit02Icon} className="hidden size-4 text-slate-500 group-hover:text-blue-700 md:block" aria-hidden="true" />
+        <HugeiconsIcon icon={Edit02Icon} className="hidden size-4 text-slate-500 group-hover:text-link md:block" aria-hidden="true" />
       </div>
 
       <div className="hidden items-baseline justify-between gap-2 md:flex">
@@ -86,7 +86,7 @@ export default function BudgetCategories({
     <section aria-labelledby="budget-categories" className="grid min-w-0 gap-3">
       <div className="flex items-center justify-between gap-2 px-1">
         <h2 id="budget-categories" className="text-lg font-semibold tracking-tight sm:text-xl">Categories</h2>
-        <button type="button" onClick={() => onEdit()} className="min-h-9 cursor-pointer rounded px-1 text-sm font-semibold text-blue-700 hover:underline focus-visible:outline-2">
+        <button type="button" onClick={() => onEdit()} className="min-h-9 cursor-pointer rounded px-1 text-sm font-semibold text-link hover:underline focus-visible:outline-2">
           Edit limits
         </button>
       </div>
@@ -97,9 +97,9 @@ export default function BudgetCategories({
         <button
           type="button"
           onClick={onAdd}
-          className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-slate-300 px-3 py-3 text-sm font-semibold text-slate-600 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:min-h-36 md:flex-col"
+          className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-3xl border-2 border-dashed border-slate-300 px-3 py-3 text-sm font-semibold text-slate-600 hover:border-blue-400 hover:bg-blue-50 hover:text-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:min-h-36 md:flex-col"
         >
-          <span className="grid size-8 place-items-center rounded-full bg-neutral-50 text-blue-600 md:size-10">
+          <span className="grid size-8 place-items-center rounded-full bg-neutral-50 text-accent-foreground md:size-10">
             <HugeiconsIcon icon={PlusSignIcon} className="size-5" aria-hidden="true" />
           </span>
           Add category budget

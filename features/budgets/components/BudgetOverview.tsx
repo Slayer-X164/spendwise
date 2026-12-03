@@ -47,7 +47,7 @@ export function MonthlyOverview({ month }: { month: MonthlyBudget }) {
           )}
         </div>
         <div className="mt-2 flex flex-wrap justify-between gap-1 text-xs sm:text-sm">
-          <strong className={overBudget ? "text-red-700" : "text-neutral-900"}>{Math.round(percentage)}% used</strong>
+          <strong className={overBudget ? "text-danger" : "text-foreground"}>{Math.round(percentage)}% used</strong>
           <span className="text-slate-600">{month.daysLeft ? `${days} left` : month.fullLabel}</span>
         </div>
       </div>
@@ -55,11 +55,11 @@ export function MonthlyOverview({ month }: { month: MonthlyBudget }) {
       <dl className="mt-auto grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
         <div className="min-w-0 rounded-xl  border  border-neutral-300 p-2">
           <dt className="text-xs text-slate-600">{overBudget ? "Over budget" : "Remaining"}</dt>
-          <dd className={`mt-1 text-lg leading-tight font-bold tabular-nums [overflow-wrap:anywhere] sm:text-xl ${overBudget ? "text-red-700" : ""}`}>{formatMoney(Math.abs(month.remaining))}</dd>
+          <dd className={`mt-1 text-lg leading-tight font-bold tabular-nums [overflow-wrap:anywhere] sm:text-xl ${overBudget ? "text-danger" : ""}`}>{formatMoney(Math.abs(month.remaining))}</dd>
         </div>
         <div className="min-w-0 hidden sm:block rounded-xl border border-neutral-300 p-2">
           <dt className="text-xs text-slate-600">Safe per day</dt>
-          <dd className="mt-1 text-lg leading-tight font-bold text-blue-700 tabular-nums [overflow-wrap:anywhere] sm:text-xl">{month.daysLeft ? formatMoney(month.safePerDay) : "—"}</dd>
+          <dd className="mt-1 text-lg leading-tight font-bold text-link tabular-nums [overflow-wrap:anywhere] sm:text-xl">{month.daysLeft ? formatMoney(month.safePerDay) : "—"}</dd>
         </div>
         <div className=" min-w-0 rounded-xl flex-1  border  border-neutral-300 p-2">
           <dt className="text-xs text-slate-600">Days left</dt>
@@ -99,7 +99,7 @@ export function BudgetAlerts({
                   <span className={`min-h-6 w-1 shrink-0 self-stretch rounded-full ${over ? "bg-red-500" : percentage >= 95 ? "bg-amber-400" : "bg-blue-400"}`} aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <strong className="block text-sm [overflow-wrap:anywhere] group-hover:underline">{over ? `${name} is over budget` : `${name} at ${Math.round(percentage)}%`}</strong>
-                    <span className="block text-xs text-neutral-300 sm:text-sm">
+                    <span className="block text-xs text-on-dark-muted sm:text-sm">
                       {over ? `${formatMoney(-remaining)} above your ${formatMoney(totalLimit, Number.isInteger(totalLimit))} limit` : `${formatMoney(remaining)} left in this category`}
                     </span>
                   </span>
@@ -110,11 +110,11 @@ export function BudgetAlerts({
           })}
         </ul>
       ) : (
-        <p className="rounded-xl bg-neutral-700/50 px-3 py-4 text-sm text-neutral-200">No category alerts for this month.</p>
+        <p className="rounded-xl bg-neutral-700/50 px-3 py-4 text-sm text-on-dark-soft">No category alerts for this month.</p>
       )}
 
       {reminder && month.daysLeft > 0 && (
-        <p className="rounded-xl bg-neutral-700 px-3 py-2 text-sm text-neutral-200">
+        <p className="rounded-xl bg-neutral-700 px-3 py-2 text-sm text-on-dark-soft">
           Daily allowance reminder · <strong>{formatMoney(month.safePerDay)}</strong> per day
         </p>
       )}

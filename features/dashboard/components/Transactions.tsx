@@ -33,7 +33,7 @@ const categoryStyles = {
   Entertainment: { icon: Film01Icon, dotClass: "bg-[#39404d]", iconClass: "bg-[#e6e7eb] text-[#39404d]" },
 };
 
-const popoverClass = "m-0 w-60 rounded-2xl border border-slate-200 bg-neutral-50 p-4 text-left text-sm text-neutral-900 shadow-xl [inset:auto] [right:anchor(right)] [top:calc(anchor(bottom)_+_0.5rem)] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]";
+const popoverClass = "m-0 w-60 rounded-2xl border border-slate-200 bg-neutral-50 p-4 text-left text-sm text-foreground shadow-xl [inset:auto] [right:anchor(right)] [top:calc(anchor(bottom)_+_0.5rem)] [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]";
 const filterLabelClass = "mt-2.5 mb-1.5 block";
 const filterButtonClass = "w-full rounded-lg border border-slate-300 bg-neutral-50 px-2 py-1.5";
 const categoryOptions = [
@@ -69,7 +69,7 @@ export default function Transactions() {
           <label className="col-start-1 row-start-2 flex w-full min-w-0 items-center gap-2 rounded-full bg-slate-100 px-3 text-slate-500 focus-within:outline-2 focus-within:outline-blue-600 md:w-52 xl:w-60">
             <HugeiconsIcon icon={Search01Icon} aria-hidden="true" className={controlIconClass} />
             <input
-              className="h-10 w-full min-w-0 bg-transparent text-base text-neutral-900 placeholder:text-slate-500 focus-visible:outline-none! md:text-sm"
+              className="h-10 w-full min-w-0 bg-transparent text-base text-foreground placeholder:text-slate-500 focus-visible:outline-none! md:text-sm"
               type="search"
               aria-label="Search transactions"
               placeholder="Search transactions"
@@ -79,7 +79,7 @@ export default function Transactions() {
           </label>
           <button
             type="button"
-            className="col-start-2 row-start-2 inline-grid size-10 shrink-0 cursor-pointer place-items-center justify-self-end rounded-full bg-slate-100 hover:bg-neutral-200 hover:text-blue-600 data-[filtered=true]:bg-blue-100 data-[filtered=true]:text-blue-600"
+            className="col-start-2 row-start-2 inline-grid size-10 shrink-0 cursor-pointer place-items-center justify-self-end rounded-full bg-slate-100 hover:bg-neutral-200 hover:text-accent-foreground data-[filtered=true]:bg-blue-100 data-[filtered=true]:text-accent-foreground"
             aria-label="Filter transactions"
             data-filtered={Boolean(category || status)}
             popoverTarget="transaction-filters"
@@ -106,11 +106,11 @@ export default function Transactions() {
               options={statusOptions}
               inlineOptions
             />
-            <button type="button" className="mt-3 cursor-pointer font-semibold text-blue-600" onClick={() => { setCategory(""); setStatus(""); }}>Clear filters</button>
+            <button type="button" className="mt-3 cursor-pointer font-semibold text-accent-foreground" onClick={() => { setCategory(""); setStatus(""); }}>Clear filters</button>
           </div>
           <Link
             href="/transactions"
-            className="col-start-2 row-start-1 flex h-10 items-center gap-1 rounded-full px-1 text-xs font-semibold whitespace-nowrap text-blue-600 hover:bg-neutral-200 md:gap-2 md:bg-slate-100 md:px-3 md:text-sm md:text-inherit"
+            className="col-start-2 row-start-1 flex h-10 items-center gap-1 rounded-full px-1 text-xs font-semibold whitespace-nowrap text-accent-foreground hover:bg-neutral-200 md:gap-2 md:bg-slate-100 md:px-3 md:text-sm md:text-inherit"
           >
             View all <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden="true" className={controlIconClass} />
           </Link>
@@ -136,7 +136,7 @@ export default function Transactions() {
           </thead>
           <tbody
             className="max-lg:[&>tr:not(:last-child)>*]:border-b max-lg:[&>tr:not(:last-child)>*]:border-slate-200
-              lg:[&>tr:nth-child(even)>*]:bg-[#f4f5f8] lg:[&>tr>:first-child]:rounded-l-xl lg:[&>tr>:last-child]:rounded-r-xl"
+              lg:[&>tr:nth-child(even)>*]:bg-[light-dark(#f4f5f8,#272e38)] lg:[&>tr>:first-child]:rounded-l-xl lg:[&>tr>:last-child]:rounded-r-xl"
           >
             {visibleTransactions.map((transaction) => <TransactionRow key={transaction.merchant} transaction={transaction} />)}
           </tbody>
@@ -193,7 +193,7 @@ function TransactionRow({ transaction }: { transaction: DashboardTransaction }) 
       <td className="w-[1%] text-center print:hidden">
         <button
           type="button"
-          className="inline-grid size-9 cursor-pointer place-items-center rounded-full text-slate-500 hover:bg-neutral-200 hover:text-blue-600 lg:size-7"
+          className="inline-grid size-9 cursor-pointer place-items-center rounded-full text-slate-500 hover:bg-neutral-200 hover:text-accent-foreground lg:size-7"
           aria-label={`Details for ${merchant}`}
           popoverTarget={popoverId}
         >

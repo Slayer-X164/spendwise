@@ -12,7 +12,7 @@ export default function DashboardShortcuts() {
   return (
     <aside className="grid gap-3 sm:gap-4 md:max-xl:grid-cols-2 xl:min-h-80 xl:grid-rows-[1.1fr_1fr] print:hidden" aria-label="Dashboard shortcuts">
       <div
-        className="relative isolate flex flex-col justify-between gap-4 overflow-hidden rounded-3xl bg-[#f5f7fc] p-4
+        className="relative isolate flex flex-col justify-between gap-4 overflow-hidden rounded-3xl bg-[light-dark(#f5f7fc,#202a39)] p-4
           after:absolute after:-top-8 after:-right-8 after:-z-10 after:size-32 after:rounded-full after:bg-blue-100 border border-neutral-300"
       >
         <div className="flex items-center justify-between gap-1.5 text-xs whitespace-nowrap text-white">

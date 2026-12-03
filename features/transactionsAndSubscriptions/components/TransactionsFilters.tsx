@@ -47,7 +47,7 @@ export default function TransactionsFilters({
         />
       ))}
       {Object.values(filters).some(Boolean) && (
-        <button type="button" onClick={() => onChange(emptyFilters)} className="min-h-10 cursor-pointer px-2 text-sm font-semibold text-blue-700 hover:underline">
+        <button type="button" onClick={() => onChange(emptyFilters)} className="min-h-10 cursor-pointer px-2 text-sm font-semibold text-link hover:underline">
           Clear all
         </button>
       )}

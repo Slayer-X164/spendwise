@@ -70,7 +70,7 @@ export default function SpendingDonut({
         {category && (
           <ChartTooltip label={category.name} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
             <strong className="tabular-nums">{formatMoney(category.amount)}</strong>
-            <span className="text-neutral-300">{formatShare(category.amount)} of spending</span>
+            <span className="text-on-dark-muted">{formatShare(category.amount)} of spending</span>
           </ChartTooltip>
         )}
       </div>

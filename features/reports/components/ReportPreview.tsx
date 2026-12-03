@@ -56,7 +56,7 @@ function ReportProgress({ values }: { values: { name: string; used: number }[] }
           <span className="h-2 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
             <span className={`block h-full rounded-full ${used > 100 ? "bg-red-600" : "bg-[#1257ff]"}`} style={{ width: `${Math.min(100, used)}%` }} />
           </span>
-          <strong className={`text-right tabular-nums ${used > 100 ? "text-red-700" : ""}`}>{Math.round(used)}%</strong>
+          <strong className={`text-right tabular-nums ${used > 100 ? "text-danger" : ""}`}>{Math.round(used)}%</strong>
         </li>
       ))}
     </ul>
@@ -98,9 +98,9 @@ export default function ReportPreview({ report, today }: { report: Report; today
           const [whole, fraction] = formatMoney(amount).split(".");
           return (
             <div key={label} className={`min-w-0 rounded-2xl px-3 py-3 sm:p-4 ${index === 2 ? "col-span-2 bg-[#1257ff] text-white sm:col-span-1" : "bg-slate-100"}`}>
-              <dt className={`text-xs leading-tight ${index === 2 ? "text-blue-50" : "text-slate-600"}`}>{label}</dt>
+              <dt className={`text-xs leading-tight ${index === 2 ? "text-white/90" : "text-slate-600"}`}>{label}</dt>
               <dd className="mt-1 text-lg leading-none font-bold tracking-tight tabular-nums [overflow-wrap:anywhere] xl:text-xl">
-                {whole}<span className={`text-xs ${index === 2 ? "text-blue-100" : "text-slate-600"}`}>.{fraction}</span>
+                {whole}<span className={`text-xs ${index === 2 ? "text-white/90" : "text-slate-600"}`}>.{fraction}</span>
               </dd>
             </div>
           );

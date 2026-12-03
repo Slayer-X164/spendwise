@@ -51,7 +51,7 @@ export function FeaturedGoal({
           <HugeiconsIcon icon={goalIcon(goal)} className="mt-0.5 size-5 shrink-0 text-blue-300 sm:size-6" aria-hidden="true" />
           <div className="min-w-0">
             <h2 className="text-xl leading-tight font-bold tracking-tight [overflow-wrap:anywhere] sm:text-2xl">{goal.name}</h2>
-            <p className="mt-1 text-xs text-neutral-300 sm:text-sm">{goalDate(goal, true)}</p>
+            <p className="mt-1 text-xs text-on-dark-muted sm:text-sm">{goalDate(goal, true)}</p>
           </div>
         </div>
         <GoalStatus status={goal.status} />
@@ -68,16 +68,16 @@ export function FeaturedGoal({
           )}
         </svg>
         <div className="absolute inset-x-9 bottom-0 grid justify-items-center gap-0.5 text-center">
-          <span className="text-xs font-medium text-neutral-300 sm:text-sm">Saved so far</span>
+          <span className="text-xs font-medium text-on-dark-muted sm:text-sm">Saved so far</span>
           <strong className="max-w-full text-3xl leading-none font-bold tracking-tight tabular-nums [overflow-wrap:anywhere] sm:text-4xl">{money(goal.saved)}</strong>
-          <span className="text-xs text-neutral-300 sm:text-sm">of {money(goal.target)} · {goal.percentage}%</span>
+          <span className="text-xs text-on-dark-muted sm:text-sm">of {money(goal.target)} · {goal.percentage}%</span>
         </div>
       </div>
 
       <dl className="grid grid-cols-3 gap-2">
         {stats.map(({ label, value }) => (
           <div key={label} className="min-w-0 rounded-2xl bg-neutral-700/65 px-2.5 py-3 sm:px-3">
-            <dt className="text-xs text-neutral-300">{label}</dt>
+            <dt className="text-xs text-on-dark-muted">{label}</dt>
             <dd className="mt-0.5 text-sm font-semibold tabular-nums [overflow-wrap:anywhere] sm:text-base">{value}</dd>
           </div>
         ))}
@@ -104,13 +104,13 @@ export function FeaturedGoal({
                 <CardIcon icon={ArrowDown02Icon} className="bg-neutral-700/75 text-blue-300" size="size-8" />
                 <div className="min-w-0 flex-1">
                   <strong className="block text-sm [overflow-wrap:anywhere]">{label}</strong>
-                  <time dateTime={date} className="block text-xs text-neutral-300">{formatGoalDate(date, "short")}</time>
+                  <time dateTime={date} className="block text-xs text-on-dark-muted">{formatGoalDate(date, "short")}</time>
                 </div>
                 <strong className="text-right text-sm text-blue-300 tabular-nums">+{money(amount)}</strong>
               </li>
             ))}
           </ul>
-        ) : <p className="mt-2 text-sm text-neutral-300">No contributions yet.</p>}
+        ) : <p className="mt-2 text-sm text-on-dark-muted">No contributions yet.</p>}
       </div>
     </section>
   );

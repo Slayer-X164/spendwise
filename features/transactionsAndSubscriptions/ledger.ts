@@ -8,12 +8,12 @@ import {
 } from "@hugeicons/core-free-icons";
 
 export const categories = {
-  Shopping: { icon: ShoppingBag01Icon, dot: "bg-blue-500", badge: "bg-blue-100 text-blue-700" },
+  Shopping: { icon: ShoppingBag01Icon, dot: "bg-blue-500", badge: "bg-blue-100 text-link" },
   Electronics: { icon: SmartPhone01Icon, dot: "bg-sky-500", badge: "bg-sky-100 text-sky-700" },
   Food: { icon: Restaurant01Icon, dot: "bg-orange-500", badge: "bg-orange-100 text-orange-700" },
   Education: { icon: Mortarboard01Icon, dot: "bg-violet-500", badge: "bg-violet-100 text-violet-700" },
   Entertainment: { icon: Film01Icon, dot: "bg-slate-500", badge: "bg-slate-100 text-slate-700" },
-  Transportation: { icon: Car01Icon, dot: "bg-neutral-600", badge: "bg-neutral-200 text-neutral-700" },
+  Transportation: { icon: Car01Icon, dot: "bg-neutral-600", badge: "bg-neutral-200 text-foreground" },
   Groceries: { icon: ShoppingBag01Icon, dot: "bg-emerald-500", badge: "bg-emerald-100 text-emerald-700" },
 };
 

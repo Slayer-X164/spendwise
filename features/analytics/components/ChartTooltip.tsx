@@ -14,7 +14,7 @@ export function ChartTooltip({
       aria-hidden="true"
       className={`pointer-events-none z-20 grid w-max max-w-36 gap-0.5 rounded-xl bg-neutral-800 px-3 py-2 text-xs text-white shadow-lg ${className}`}
     >
-      <span className="font-medium text-neutral-300">{label}</span>
+      <span className="font-medium text-on-dark-muted">{label}</span>
       {children}
     </div>
   );

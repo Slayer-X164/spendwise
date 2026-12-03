@@ -16,7 +16,7 @@ import {
 } from "../subscriptionData";
 import SubscriptionMark from "./SubscriptionMark";
 
-const fieldClass = "min-h-10 w-full min-w-0 rounded-xl border border-neutral-300 bg-white px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-blue-600 sm:text-sm";
+const fieldClass = "min-h-10 w-full min-w-0 rounded-xl border border-neutral-300 bg-control px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-blue-600 sm:text-sm";
 const labelClass = "grid min-w-0 gap-1 text-sm font-medium";
 const selectLabelClass = "mb-1 block text-sm font-medium";
 const primaryButton = "min-h-10 cursor-pointer rounded-full bg-[#1257ff] px-4 text-sm font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
@@ -28,7 +28,7 @@ function SubscriptionDialog({ title, onClose, children }: { title: string; onClo
       <DialogBackdrop className="fixed inset-0 bg-neutral-900/50" />
       <div className="fixed inset-0 overflow-y-auto p-4">
         <div className="flex min-h-full items-center justify-center">
-          <DialogPanel className="w-full max-w-md rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-neutral-900 shadow-xl sm:p-6">
+          <DialogPanel className="w-full max-w-md rounded-3xl border border-neutral-300 bg-neutral-50 p-5 text-foreground shadow-xl sm:p-6">
             <DialogTitle className="text-xl font-semibold tracking-tight">{title}</DialogTitle>
             {children}
           </DialogPanel>
@@ -131,7 +131,7 @@ export function SubscriptionEditor({
         {status === "canceled" && (
           <p className="text-sm text-slate-600">Cancel the plan with the provider to stop future charges.</p>
         )}
-        {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+        {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
         <div className="mt-1 flex flex-wrap justify-end gap-2">
           <button type="button" onClick={onClose} className={secondaryButton}>Cancel</button>
           <button type="submit" className={primaryButton}>{editing ? "Save changes" : "Add subscription"}</button>

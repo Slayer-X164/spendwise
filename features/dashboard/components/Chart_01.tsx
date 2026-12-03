@@ -60,7 +60,7 @@ export default function CashflowChart() {
             <div className="group relative grid min-w-0 flex-1 justify-items-center" key={month} data-active={active === entry}>
               <button
                 type="button"
-                className="grid w-full cursor-pointer justify-items-center rounded-xl pt-1 font-semibold text-slate-500 group-data-[active=true]:text-neutral-900"
+                className="grid w-full cursor-pointer justify-items-center rounded-xl pt-1 font-semibold text-slate-500 group-data-[active=true]:text-foreground"
                 aria-label={`${month} ${year}, income ${formatMoney(income)}, expense ${formatMoney(expense)}`}
                 aria-pressed={selected === entry}
                 onMouseEnter={() => setHovered(entry)}
@@ -88,7 +88,7 @@ export default function CashflowChart() {
                     group-first:left-0 group-first:translate-x-0 group-last:right-0 group-last:left-auto group-last:translate-x-0"
                   aria-hidden="true"
                 >
-                  <p className="font-semibold text-neutral-300">{month} {year}</p>
+                  <p className="font-semibold text-on-dark-muted">{month} {year}</p>
                   <div className={tooltipRowClass}>
                     <span className={tooltipRowClass}><i className={`${legendDotClass} bg-[#5788ff]`} />Income</span>
                     <strong>{formatMoney(income, true)}</strong>

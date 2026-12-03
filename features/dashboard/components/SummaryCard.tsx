@@ -55,7 +55,7 @@ function Amount({ amount, balance = false }: { amount: number; balance?: boolean
 
   return (
     <span className={`${amountClass} ${balance ? balanceAmountSize : "text-2xl sm:text-3xl xl:text-4xl"}`}>
-      {integer}<small className={`font-semibold tracking-tight text-neutral-600 ${balance ? "text-xl" : "text-sm sm:text-lg xl:text-xl"}`}>.{fraction}</small>
+      {integer}<small className={`font-semibold tracking-tight text-slate-600 ${balance ? "text-xl" : "text-sm sm:text-lg xl:text-xl"}`}>.{fraction}</small>
     </span>
   );
 }
@@ -90,7 +90,7 @@ function TotalBalance() {
             <span className={`${amountClass} ${balanceAmountSize}`} aria-label="Balance hidden">••••••</span>
           )}
           <button
-            className="inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-slate-100 hover:bg-neutral-200 hover:text-blue-600"
+            className="inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-slate-100 hover:bg-neutral-200 hover:text-accent-foreground"
             type="button"
             aria-label={visible ? "Hide balance" : "Show balance"}
             onClick={() => setVisible(!visible)}

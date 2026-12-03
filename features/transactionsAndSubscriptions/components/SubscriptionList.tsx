@@ -116,7 +116,7 @@ export default function SubscriptionList({
                       aria-label={`Edit ${subscription.name}`}
                       aria-haspopup="dialog"
                       onClick={() => onEdit(subscription)}
-                      className="grid size-8 cursor-pointer place-items-center rounded-full text-slate-600 hover:bg-slate-200 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600"
+                      className="grid size-8 cursor-pointer place-items-center rounded-full text-slate-600 hover:bg-slate-200 hover:text-link focus-visible:outline-2 focus-visible:outline-blue-600"
                     >
                       <HugeiconsIcon icon={MoreHorizontalIcon} className="size-4" aria-hidden="true" />
                     </button>

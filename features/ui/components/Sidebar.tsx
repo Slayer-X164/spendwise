@@ -13,10 +13,10 @@ export default function Sidebar() {
       </div>
       <div className="flex items-start flex-col gap-1 rounded-xl bg-linear-to-br from-blue-100 to-blue-200  p-4">
         <h2 className="text-lg capitalize font-semibold">upgrade to pro!</h2>
-        <h4 className="text-neutral-600 text-sm">
+        <h4 className="text-slate-600 text-sm">
           Higher productivity with better organization
         </h4>
-        <button className="flex items-center gap-1 text-sm w-full mt-3 bg-radial from-blue-700 to-blue-400 cursor-pointer active:scale-95 transition-all duration-150 font-medium justify-center py-2.5 text-blue-50 rounded-xl">
+        <button className="flex items-center gap-1 text-sm w-full mt-3 bg-radial from-blue-700 to-blue-400 cursor-pointer active:scale-95 transition-all duration-150 font-medium justify-center py-2.5 text-white/90 rounded-xl">
           <HugeiconsIcon icon={CrownPlusIcon} />
           Upgrade
         </button>

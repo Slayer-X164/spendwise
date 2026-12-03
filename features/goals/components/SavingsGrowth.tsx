@@ -94,7 +94,7 @@ export default function SavingsGrowth({ history }: { history: ReturnType<typeof 
         </div>
         <div className="mt-1 grid grid-cols-9 pl-9 text-center text-[10px] font-medium text-slate-600 sm:pl-12 sm:text-xs" aria-hidden="true">
           {points.map(({ date }, index) => (
-            <span key={date} className={`${index % 2 ? "invisible sm:visible" : ""} ${index === current ? "text-neutral-900" : ""}`}>
+            <span key={date} className={`${index % 2 ? "invisible sm:visible" : ""} ${index === current ? "text-foreground" : ""}`}>
               {formatGoalDate(date, "month").split(" ")[0]}
             </span>
           ))}

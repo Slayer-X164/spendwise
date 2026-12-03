@@ -11,7 +11,7 @@ import {
 
 const initialState: TransactionActionState = { success: false };
 const fieldClass = "w-full rounded-lg border border-neutral-300 px-3 py-2 text-base sm:text-sm";
-const errorClass = "text-sm font-medium text-red-700";
+const errorClass = "text-sm font-medium text-danger";
 const paymentOptions = PAYMENT_MODES.slice(1).map((value) => ({ value, label: value }));
 const categoryOptions = EXPENSE_CATEGORIES.slice(1).map((value) => ({ value, label: value }));
 
@@ -113,7 +113,7 @@ export default function AddTransactionDialog({
       <dialog
         ref={dialog}
         aria-labelledby={headingId}
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-3xl bg-neutral-50 p-4 text-neutral-950 shadow-xl backdrop:bg-neutral-800/50 sm:p-6"
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-3xl bg-neutral-50 p-4 text-foreground shadow-xl backdrop:bg-neutral-800/50 sm:p-6"
         onClose={() => setFormKey((key) => key + 1)}
       >
         <ExpenseForm key={formKey} headingId={headingId} today={today} onClose={() => dialog.current?.close()} />

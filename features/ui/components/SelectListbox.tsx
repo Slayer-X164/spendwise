@@ -56,7 +56,7 @@ export default function SelectListbox<Value extends string | number>({
           anchor={inlineOptions ? undefined : { to: "bottom start", gap: 4, padding: 12 }}
           modal={false}
           transition
-          className={`z-40 max-h-48 overflow-y-auto rounded-xl border border-neutral-200 bg-white p-1 text-sm text-neutral-900 shadow-lg outline-none transition duration-100 data-leave:data-closed:opacity-0
+          className={`z-40 max-h-48 overflow-y-auto rounded-xl border border-neutral-200 bg-control p-1 text-sm text-foreground shadow-lg outline-none transition duration-100 data-leave:data-closed:opacity-0
             ${inlineOptions ? "mt-1 w-full" : "w-max min-w-(--button-width) max-w-[calc(100vw-1.5rem)]"}`}
         >
           {options.map((option) => (
@@ -65,7 +65,7 @@ export default function SelectListbox<Value extends string | number>({
               value={option.value}
               className="group flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 select-none data-focus:bg-blue-50 data-selected:font-medium"
             >
-              <HugeiconsIcon icon={Tick02Icon} className="invisible size-4 shrink-0 text-blue-600 group-data-selected:visible" aria-hidden="true" />
+              <HugeiconsIcon icon={Tick02Icon} className="invisible size-4 shrink-0 text-accent-foreground group-data-selected:visible" aria-hidden="true" />
               <span>{option.label}</span>
             </ListboxOption>
           ))}

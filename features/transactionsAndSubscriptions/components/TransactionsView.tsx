@@ -98,7 +98,7 @@ export default function TransactionsView() {
         ref={detailsDialog}
         aria-label="Transaction details"
         onClose={() => setSelectedId(null)}
-        className={`${cardClass} m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto bg-neutral-50 text-neutral-900 shadow-xl backdrop:bg-neutral-900/50`}
+        className={`${cardClass} m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto bg-neutral-50 text-foreground shadow-xl backdrop:bg-neutral-900/50`}
       >
         {selectedTransaction && (
           <TransactionDetails transaction={selectedTransaction} onClose={() => detailsDialog.current?.close()} />
